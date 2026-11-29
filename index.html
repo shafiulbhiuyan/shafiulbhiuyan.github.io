@@ -1,65 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SHAFIUL ALAM | Personal Blog</title>
+<meta name="description" content="Shafiul Alam's personal literary blog. বাংলা কবিতা, সাহিত্য, জীবন, অনুভূতি ও ব্যক্তিগত গল্প।">
+<meta name="author" content="Shafiul Alam">
+
 <style>
-:root{--ink:#26332e;--muted:#718078;--paper:#faf9f5;--green:#315b49;--gold:#bd9860}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Noto Serif Bengali",serif}
-header{background:#fff;border-bottom:1px solid #e8e5dc;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:25px;letter-spacing:2px;font-weight:bold;color:var(--green)}
-nav a{color:var(--ink);text-decoration:none;margin:0 10px;font-size:14px}
-.hero{padding:65px 8%;background:#e9eee8;display:flex;align-items:center;gap:45px;flex-wrap:wrap}
-.photo{width:155px;height:155px;border-radius:50%;border:2px dashed #8b9d90;display:grid;place-items:center;color:#64766b;text-align:center;background:#f7f8f4}
-.hero h1{font-size:38px;margin:0 0 12px}
-.hero p{color:#53665b;line-height:1.8;max-width:600px}
-main{max-width:1100px;margin:45px auto;padding:0 22px}
-.section-title{font-size:26px;border-bottom:1px solid #ddd7ca;padding-bottom:13px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-input,select,textarea{padding:12px;border:1px solid #d8d8d0;border-radius:5px;background:white;font:inherit}
-#search{flex:1;min-width:180px}
-button{padding:11px 17px;background:var(--green);color:white;border:0;border-radius:5px;cursor:pointer;font:inherit}
-button:hover{opacity:.88}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.post{background:white;padding:23px;border:1px solid #e9e5dc;border-radius:7px}
-.post small{color:var(--gold)}
-.post h3{font-size:21px;margin:12px 0}
-.post p{line-height:1.8;color:#647168}
-.post button{margin-top:8px}
-#article{display:none;background:white;padding:30px;border-radius:8px;line-height:2;margin-top:25px}
-#admin{display:none;background:#f0f2ed;padding:25px;border-radius:8px;margin-top:30px}
-#admin input,#admin textarea,#admin select{display:block;width:100%;margin:10px 0}
-footer{margin-top:70px;background:#263c32;color:#eee;padding:35px 8%;text-align:center;line-height:2}
-footer a{color:#e9d5ae}
-@media(max-width:600px){.hero h1{font-size:29px}header{padding:18px 5%}nav a{margin:0 5px}}
+:root {
+  --ink:#26332e;
+  --muted:#718078;
+  --paper:#faf9f5;
+  --green:#315b49;
+  --gold:#bd9860;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Georgia,"Noto Serif Bengali",serif;
+}
+
+header {
+  background:white;
+  border-bottom:1px solid #e8e5dc;
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  font-size:25px;
+  letter-spacing:2px;
+  font-weight:bold;
+  color:var(--green);
+}
+
+nav a {
+  color:var(--ink);
+  text-decoration:none;
+  margin:0 10px;
+  font-size:14px;
+}
+
+nav a:hover {color:var(--gold)}
+
+.hero {
+  padding:65px 8%;
+  background:#e9eee8;
+  display:flex;
+  align-items:center;
+  gap:45px;
+  flex-wrap:wrap;
+}
+
 .photo {
-  width: 200px; /* ছবির সাইজের চেয়ে সামান্য বড় */
-  height: 200px;
-  border-radius: 50%;
-  border: 2px dashed #546e7a; /* বৃত্তাকার ড্যাশ দাগ */
-  
-  /* ছবিকে বৃত্তের একদম মাঝখানে সমানভাবে বসানোর কোড */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0; /* স্ক্রিন ছোট হলেও বৃত্তটি চ্যাপ্টা হবে না */
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  border:2px dashed #546e7a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  overflow:hidden;
+  background:#f7f8f4;
 }
 
 .photo img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #263238;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid #263238;
 }
 
+.hero h1 {
+  font-size:38px;
+  margin:0 0 12px;
+}
 
+.hero p {
+  color:#53665b;
+  line-height:1.8;
+  max-width:600px;
+}
+
+main {
+  max-width:1100px;
+  margin:45px auto;
+  padding:0 22px;
+}
+
+.section-title {
+  font-size:26px;
+  border-bottom:1px solid #ddd7ca;
+  padding-bottom:13px;
+}
+
+.tools {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+input,select,textarea {
+  padding:12px;
+  border:1px solid #d8d8d0;
+  border-radius:5px;
+  background:white;
+  font:inherit;
+}
+
+#search {
+  flex:1;
+  min-width:180px;
+}
+
+button {
+  padding:11px 17px;
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:5px;
+  cursor:pointer;
+  font:inherit;
+}
+
+button:hover {opacity:.88}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:22px;
+}
+
+.post {
+  background:white;
+  padding:23px;
+  border:1px solid #e9e5dc;
+  border-radius:7px;
+}
+
+.post small {color:var(--gold)}
+
+.post h3 {
+  font-size:21px;
+  margin:12px 0;
+}
+
+.post p {
+  line-height:1.8;
+  color:#647168;
+}
+
+.post button {margin-top:8px}
+
+#article {
+  display:none;
+  background:white;
+  padding:30px;
+  border-radius:8px;
+  line-height:2;
+  margin-top:25px;
+}
+
+#articleBody {
+  white-space:pre-wrap;
+  line-height:2.1;
+  color:#37443d;
+}
+
+#admin {
+  display:none;
+  background:#f0f2ed;
+  padding:25px;
+  border-radius:8px;
+  margin-top:30px;
+}
+
+#admin input,
+#admin textarea,
+#admin select {
+  display:block;
+  width:100%;
+  margin:10px 0;
+}
+
+footer {
+  margin-top:70px;
+  background:#263c32;
+  color:#eee;
+  padding:35px 8%;
+  text-align:center;
+  line-height:2;
+}
+
+footer a {color:#e9d5ae}
+
+@media(max-width:600px) {
+  .hero h1 {font-size:29px}
+  header {padding:18px 5%}
+  nav a {margin:0 5px}
+  .photo {width:170px;height:170px}
+  .photo img {width:150px;height:150px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="brand">SHAFIUL ALAM</div>
   <nav>
@@ -71,22 +231,31 @@ footer a{color:#e9d5ae}
 </header>
 
 <section class="hero" id="about">
+
   <div class="photo">
     <img src="profile.jpg" alt="Shafiul Alam">
   </div>
-  
+
   <div class="hero-text">
     <h1>শফিউল আলম</h1>
-    <p>শব্দের ভেতর খুঁজি জীবনের গল্প। অনুভূতি, সাহিত্য, ব্যক্তিগত অভিজ্ঞতা ও সময়ের কথা নিয়ে এই ছোট্ট আয়োজন।</p>
+    <p>
+      শব্দের ভেতর খুঁজি জীবনের গল্প।
+      অনুভূতি, সাহিত্য, ব্যক্তিগত অভিজ্ঞতা
+      ও সময়ের কথা নিয়ে এই ছোট্ট আয়োজন।
+    </p>
     <p><i>Welcome to my personal literary space.</i></p>
   </div>
+
 </section>
 
-
 <main>
+
   <h2 class="section-title" id="posts">সাম্প্রতিক লেখাসমূহ</h2>
+
   <div class="tools">
+
     <input id="search" placeholder="লেখা খুঁজুন..." oninput="showPosts()">
+
     <select id="category" onchange="showPosts()">
       <option value="">সব ক্যাটাগরি</option>
       <option>কবিতা ও সাহিত্য</option>
@@ -95,21 +264,33 @@ footer a{color:#e9d5ae}
       <option>সমাজ ও সমসাময়িক</option>
       <option>ইতিহাস ও তথ্য</option>
     </select>
+
   </div>
+
   <div class="grid" id="postList"></div>
+
   <div id="article">
+
     <button onclick="closeArticle()">← ফিরে যান</button>
+
     <h2 id="articleTitle"></h2>
+
     <small id="articleInfo"></small>
+
     <p id="articleBody"></p>
+
   </div>
 
   <div style="margin-top:45px">
     <button onclick="toggleAdmin()">Admin Panel খুলুন</button>
   </div>
+
   <section id="admin">
+
     <h2>নতুন লেখা প্রকাশ</h2>
+
     <input id="title" placeholder="লেখার শিরোনাম">
+
     <select id="newCategory">
       <option>কবিতা ও সাহিত্য</option>
       <option>জীবন ও অনুভূতি</option>
@@ -117,82 +298,184 @@ footer a{color:#e9d5ae}
       <option>সমাজ ও সমসাময়িক</option>
       <option>ইতিহাস ও তথ্য</option>
     </select>
+
     <textarea id="body" rows="8" placeholder="তোমার সম্পূর্ণ লেখা এখানে লিখো"></textarea>
+
     <button onclick="addPost()">লেখা প্রকাশ করো</button>
+
     <p id="message"></p>
-    <small>এটি শুধু ব্রাউজারে সংরক্ষিত ডেমো Admin Panel।</small>
+
+    <small>
+      এটি ব্রাউজারভিত্তিক ডেমো Admin Panel।
+      সবার কাছে প্রকাশ করতে HTML আপডেট করে GitHub-এ আপলোড করতে হবে।
+    </small>
+
   </section>
+
 </main>
 
 <footer id="contact">
+
   <strong>SHAFIUL ALAM</strong><br>
+
   Words, thoughts and stories.<br>
+
   যোগাযোগ: shafiulbhuiyan97@gmail.com<br>
-  <a href="#">Privacy Policy</a> · <a href="#">About</a>
+
+  <a href="#">Privacy Policy</a> ·
+  <a href="#about">About</a>
+
   <p>© 2026 Shafiul Alam. All rights reserved.</p>
+
 </footer>
 
 <script>
-let posts = JSON.parse(localStorage.getItem("shafiulPosts") || "null") || 
-  [
- {title:"নিঃসঙ্গতার নিজস্ব ভাষা",category:"জীবন ও অনুভূতি",body:"কখনো কখনো মানুষের ভিড়েও নিজের সঙ্গে একা হয়ে যেতে হয়। কিছু অনুভূতি থাকে, যাদের কোনো ভাষা নেই; শুধু নীরবে বয়ে বেড়াতে হয়।"},
-  
- {title:"শব্দের কাছে ফিরে আসা",category:"কবিতা ও সাহিত্য",body:"প্রতিটি শব্দের ভেতর লুকিয়ে থাকে একটি গল্প। কিছু গল্প বলা হয়, কিছু গল্প থেকে যায় মনের গভীরে।"}
 
-  {title:"BachelorPoint",category:"জীবন ও অনুভূত",body:"
-  শেষ বিকেলে ছাদের ওপর দাঁড়িয়ে মন খারাপে আকাশ দিকে তাকিয়ে ভাবছি। শহরটা ধীরে ধীরে কতো আপন হয়েছে অথচ আগামীকাল সকালে আমরা সবাই, সবাইকে ছেড়ে চলে যাব। শূন্যতা চেপে ধরেছে চারদিক থেকে যেন মনে হচ্ছে পৃথিবীর সময় বদলে গেছে, সবকিছু থেমে গেছে।
+const posts = [
+
+{
+title:"ব্যাচেলর পয়েন্ট: কিছু গল্পের সমাপ্তি",
+category:"জীবন ও অনুভূতি",
+date:"২৯ নভেম্বর ২০২৬",
+body:`শেষ বিকেলে ছাদের ওপর দাঁড়িয়ে মন খারাপে আকাশের দিকে তাকিয়ে ভাবছি। শহরটা ধীরে ধীরে কত আপন হয়েছে, অথচ আগামীকাল সকালে আমরা সবাই, সবাইকে ছেড়ে চলে যাব। শূন্যতা চেপে ধরেছে চারদিক থেকে, যেন মনে হচ্ছে পৃথিবীর সময় বদলে গেছে, সবকিছু থেমে গেছে।
+
 কল্পনার জগতে ডুবে থাকতে থাকতে হঠাৎ এক করুণ কান্নার সুরে বাস্তবে ফিরে এলাম। ঘড়ির দিকে তাকিয়ে দেখি, রাত প্রায় বারোটা। মনিটরের পর্দায় তখন চলছে ব্যাচেলর পয়েন্ট-এর শেষ সিজনের শেষ পর্ব। কিছুক্ষণ নীরবে তাকিয়ে রইলাম। মনে হলো পর্দায় শুধু একটি গল্পের সমাপ্তি হচ্ছে না, কোথাও যেন আমাদের ফেলে আসা দিনগুলোরও পর্দা নামছে।
-একজন, দুইজন করে ব্যাচেলর পয়েন্ট তৈরি হয়েছে। হাসি ঠাট্টা দিয়ে একেকজন একেকজনের সাথে আত্মার সম্পর্কে গড়ে উঠেছে। বেকারত্ব, প্রেম, প্রতারণা, পারিবারিক টানাপোড়ন, টিকে থাকার লড়াইয়ের মধ্যেও সবচেয়ে বেশি হৃদয়ে নাড়া দিয়েছে সরলতা, বন্ধুত্ব ও স্মৃতি! 
-কত সন্ধ্যা, কত অবসরের মুহূর্ত, কত ক্লান্ত দিনের শেষে একটু হাসার উপলক্ষ সবাই। কখনো অট্টহাসি, কখনো বিরক্তি, কখনো অভিমান, আবার কখনো অজান্তেই চোখের কোণে জমে থাকা আবেগ এগুলোই বন্ধুত্ব। 
-বাস্তব জীবনেও আমাদের জীবনে এমন মানুষ আসে সেটা হোক হোস্টেলে, মেস লাইফে ইত্যাদি। যারা অল্প অল্প করে আপন হয়ে ওঠে, পুরোটা দিন ছায়া মতো লেগে থাকে। তারপর একদিন আমাদের গল্প শেষ হয়ে যায়। অথচ আমাদের রেখে যাওয়া স্মৃতিগুলো থেকে যায়।
-   
+
+একজন, দুইজন করে ব্যাচেলর পয়েন্ট তৈরি হয়েছে। হাসি-ঠাট্টা দিয়ে একেকজন একেকজনের সঙ্গে আত্মার সম্পর্ক গড়ে তুলেছে। বেকারত্ব, প্রেম, প্রতারণা, পারিবারিক টানাপোড়েন, টিকে থাকার লড়াইয়ের মধ্যেও সবচেয়ে বেশি হৃদয়ে নাড়া দিয়েছে সরলতা, বন্ধুত্ব ও স্মৃতি!
+
+কত সন্ধ্যা, কত অবসরের মুহূর্ত, কত ক্লান্ত দিনের শেষে একটু হাসার উপলক্ষ সবাই। কখনো অট্টহাসি, কখনো বিরক্তি, কখনো অভিমান, আবার কখনো অজান্তেই চোখের কোণে জমে থাকা আবেগ—এগুলোই বন্ধুত্ব।
+
+বাস্তব জীবনেও আমাদের জীবনে এমন মানুষ আসে, সেটা হোক হোস্টেলে, মেস লাইফে কিংবা বিশ্ববিদ্যালয়ে। যারা অল্প অল্প করে আপন হয়ে ওঠে, পুরোটা দিন ছায়ার মতো লেগে থাকে। তারপর একদিন আমাদের গল্প শেষ হয়ে যায়। অথচ আমাদের রেখে যাওয়া স্মৃতিগুলো থেকে যায়।
+
 #BachelorPoint #BachelorPointFinalSeason
 #মেস_জীবন #বিশ্ববিদ্যালয়_জীবন
-#বন্ধুত্ব #স্মৃতির_পাতায় "}
-  ];
-function save(){localStorage.setItem("shafiulPosts",JSON.stringify(posts))}
-function showPosts(){
- const q=document.getElementById("search").value.toLowerCase();
- const c=document.getElementById("category").value;
- const list=document.getElementById("postList");
- list.innerHTML="";
- posts.forEach((p,i)=>{
-  if((!c||p.category===c)&&(p.title.toLowerCase().includes(q)||p.body.toLowerCase().includes(q))){
-   const card=document.createElement("article");
-   card.className="post";
-   const small=document.createElement("small");small.textContent=p.category+" · "+p.date;
-   const h=document.createElement("h3");h.textContent=p.title;
-   const para=document.createElement("p");para.textContent=p.body.slice(0,115)+"...";
-   const btn=document.createElement("button");btn.textContent="সম্পূর্ণ লেখা পড়ুন";btn.onclick=()=>openArticle(i);
-   card.append(small,h,para,btn);list.append(card);
-  }
- });
+#বন্ধুত্ব #স্মৃতির_পাতায়`
+},
+
+{
+title:"নিঃসঙ্গতার নিজস্ব ভাষা",
+category:"জীবন ও অনুভূতি",
+date:"২৯ নভেম্বর ২০২৬",
+body:`কখনো কখনো মানুষের ভিড়েও নিজের সঙ্গে একা হয়ে যেতে হয়। কিছু অনুভূতি থাকে, যাদের কোনো ভাষা নেই; শুধু নীরবে বয়ে বেড়াতে হয়।`
+},
+
+{
+title:"শব্দের কাছে ফিরে আসা",
+category:"কবিতা ও সাহিত্য",
+date:"২৯ নভেম্বর ২০২৬",
+body:`প্রতিটি শব্দের ভেতর লুকিয়ে থাকে একটি গল্প। কিছু গল্প বলা হয়, কিছু গল্প থেকে যায় মনের গভীরে।`
 }
-function openArticle(i){
- const p=posts[i];
- document.getElementById("articleTitle").textContent=p.title;
- document.getElementById("articleInfo").textContent=p.category+" · "+p.date;
- document.getElementById("articleBody").textContent=p.body;
- document.getElementById("article").style.display="block";
- document.getElementById("article").scrollIntoView({behavior:"smooth"});
+
+];
+
+function showPosts() {
+
+const q = document.getElementById("search").value.toLowerCase();
+const c = document.getElementById("category").value;
+const list = document.getElementById("postList");
+
+list.innerHTML = "";
+
+posts.forEach((p,i) => {
+
+if ((!c || p.category === c) &&
+(p.title.toLowerCase().includes(q) ||
+p.body.toLowerCase().includes(q))) {
+
+const card = document.createElement("article");
+card.className = "post";
+
+const small = document.createElement("small");
+small.textContent = p.category + " · " + p.date;
+
+const h = document.createElement("h3");
+h.textContent = p.title;
+
+const para = document.createElement("p");
+para.textContent = p.body.slice(0,115) + "...";
+
+const btn = document.createElement("button");
+btn.textContent = "সম্পূর্ণ লেখা পড়ুন";
+btn.onclick = () => openArticle(i);
+
+card.append(small,h,para,btn);
+list.append(card);
+
 }
-function closeArticle(){document.getElementById("article").style.display="none"}
-function toggleAdmin(){
- const a=document.getElementById("admin");
- a.style.display=a.style.display==="block"?"none":"block";
+
+});
+
 }
-function addPost(){
- const title=document.getElementById("title").value.trim();
- const body=document.getElementById("body").value.trim();
- const category=document.getElementById("newCategory").value;
- if(!title||!body){document.getElementById("message").textContent="শিরোনাম ও লেখা পূরণ করো।";return}
- posts.unshift({title,category,body,date:new Date().toLocaleDateString("bn-BD")});
- save();showPosts();
- document.getElementById("title").value="";
- document.getElementById("body").value="";
- document.getElementById("message").textContent="এই ব্রাউজারে লেখাটি সংরক্ষিত হয়েছে।";
+
+function openArticle(i) {
+
+const p = posts[i];
+
+document.getElementById("articleTitle").textContent = p.title;
+
+document.getElementById("articleInfo").textContent =
+p.category + " · " + p.date;
+
+document.getElementById("articleBody").textContent = p.body;
+
+document.getElementById("article").style.display = "block";
+
+document.getElementById("article").scrollIntoView({
+behavior:"smooth"
+});
+
 }
+
+function closeArticle() {
+document.getElementById("article").style.display = "none";
+}
+
+function toggleAdmin() {
+
+const a = document.getElementById("admin");
+
+a.style.display =
+a.style.display === "block" ? "none" : "block";
+
+}
+
+function addPost() {
+
+const title = document.getElementById("title").value.trim();
+const body = document.getElementById("body").value.trim();
+const category = document.getElementById("newCategory").value;
+
+if (!title || !body) {
+
+document.getElementById("message").textContent =
+"শিরোনাম ও লেখা পূরণ করো।";
+
+return;
+
+}
+
+posts.unshift({
+
+title,
+category,
+body,
+date:new Date().toLocaleDateString("bn-BD")
+
+});
+
 showPosts();
+
+document.getElementById("title").value = "";
+document.getElementById("body").value = "";
+
+document.getElementById("message").textContent =
+"লেখাটি এই পেজে যোগ হয়েছে। সবার কাছে প্রকাশ করতে HTML আপডেট করে GitHub-এ আপলোড করো।";
+
+}
+
+showPosts();
+
 </script>
+
 </body>
 </html>
